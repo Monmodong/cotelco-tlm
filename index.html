@@ -418,19 +418,16 @@ body.mapwide #net{outline:6px solid var(--card)}
 #f>.row{position:sticky;bottom:0;z-index:3;margin:var(--s2) -14px -14px;padding:var(--s3) 14px calc(var(--s3) + var(--sb));background:var(--card);border-top:1px solid var(--line);flex-wrap:nowrap}
 #saveBtn{flex:2}#sheet{padding-bottom:0}
 #toast{bottom:calc(var(--nav) + 16px + var(--sb));z-index:60;max-width:calc(100vw - 32px)}
-/* PC: side rail, side panels, wider lists */
+/* PC: no tab bar (use the menu), centred dialogs, wider lists */
 @media(min-width:900px){
- :root{--hh:56px}
- body{padding-left:var(--rail)}
- #bnav{top:0;right:auto;width:var(--rail);flex-direction:column;justify-content:flex-start;gap:6px;padding:16px 8px;border-top:0;border-right:1px solid var(--line)}
- #bnav button{flex:none;height:60px}
+ :root{--hh:56px;--nav:0px}
+ #bnav{display:none}
  main{max-width:1100px;padding-bottom:28px}
- body.mapwide #map{left:var(--rail)}
- body.mapwide header{left:var(--rail);right:auto;width:min(440px,calc(100% - var(--rail) - 24px))}
  .mb{bottom:20px}
  #mnote{left:auto;right:76px;bottom:12px}#offBadge{bottom:44px}
- #pop{left:12px;right:auto;width:360px;bottom:12px;max-height:60%;border-radius:var(--r-lg);box-shadow:var(--fab)}
- #sheet,#dlSheet{left:auto;width:min(480px,100%);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgba(0,0,0,.3)}
+ body.mapwide header{right:auto;width:min(440px,calc(100% - 24px))}
+ #pop{bottom:20px}
+ #sheet,#dlSheet{top:16px;bottom:16px;left:0;right:0;margin:0 auto;width:min(560px,calc(100% - 32px));border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
  #toast{bottom:20px}
  #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}
  #list>*{margin:0}#list>#fbar,#list>#bulk,#list>.bkn,#list>.empty{grid-column:1/-1}
@@ -440,12 +437,31 @@ body.mapwide #net{outline:6px solid var(--card)}
 :root[data-theme=nothing] #bnav button[aria-selected=true]{background:#fff;color:#000}
 :root[data-theme=nothing] .mb button,:root[data-theme=nothing] body.mapwide #menu,:root[data-theme=nothing] body.mapwide #projNow{border:1px solid #fff;box-shadow:none}
 :root[data-theme=nothing] #mp{background:var(--acc);border-color:var(--acc)}
+/* ===== sidebar: clean list menu ===== */
+#drawer{width:304px;max-width:88vw}
+#drawer .dh{margin:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+#drawer .dh b{font-size:1.05rem;letter-spacing:-.01em}
+#drawer .grp{padding:2px 10px 10px;border-bottom:1px solid var(--line)}#drawer .grp:last-child{border:0}
+#drawer .grp>b{display:block;margin:14px 10px 6px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#drawer .grp>button,#drTabs button{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 2px;padding:0 12px;min-height:46px;border:0;border-radius:var(--r-sm);background:none;color:var(--ink);font-weight:500;font-size:.95rem;text-align:left;box-shadow:none}
+#drawer .grp>button:hover,#drTabs button:hover{background:var(--acc-soft);color:var(--ink)}
+#drawer #drTabs button[aria-selected=true]{background:var(--acc-soft);color:var(--acc);font-weight:650}
+#drawer .grp>button.p{background:var(--acc);color:var(--acc-ink);margin:4px 0}
+#drawer .grp>button.p:hover{background:var(--acc);color:var(--acc-ink);filter:brightness(1.08)}
+#drawer .grp>button.d{color:var(--off)}#drawer .grp>button.d:hover{background:color-mix(in srgb,var(--off) 12%,transparent);color:var(--off)}
+#drawer .grp label{margin:8px 10px 6px}#drawer .grp select,#drawer .grp #labFmt{width:calc(100% - 0px);margin-bottom:6px}
+#drawer .sw{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;margin:0;color:var(--ink);font-size:.95rem}
+#drawer .note,#hNote{display:none}
+#drTabs [data-t=map]::before,#drTabs [data-t=list]::before,#drTabs [data-t=ana]::before,#pOpen::before,#pNew::before,#pRen::before,#pDel::before,#hSend::before,#hMerge::before,#xJson::before,#imp::before,#xCsv::before,#xGeo::before,#xKml::before,#xPrint::before,#dlBtn::before,#vM::before,#thm::before{content:"";width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#drTabs [data-t=map]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4 3.5 6.2v13.3L9 17.3l6 2.2 5.5-2.2V4L15 6.2 9 4ZM9 4v13.3M15 6.2v13.3'/%3E%3C/svg%3E")}#drTabs [data-t=list]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01'/%3E%3C/svg%3E")}#drTabs [data-t=ana]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M22 20H2'/%3E%3C/svg%3E")}#pOpen{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z'/%3E%3C/svg%3E")}#pNew{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}#pRen{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16v4Z'/%3E%3C/svg%3E")}#pDel{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3'/%3E%3C/svg%3E")}#hSend{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7 9l5-5 5 5M5 20h14'/%3E%3C/svg%3E")}#hMerge{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E")}#xJson{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v13H7zM14 3v5h5'/%3E%3C/svg%3E")}#imp{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E")}#xCsv{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v13H7zM14 3v5h5'/%3E%3C/svg%3E")}#xGeo{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E")}#xKml{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E")}#xPrint{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z'/%3E%3C/svg%3E")}#dlBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5'/%3E%3C/svg%3E")}#vM{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6'/%3E%3C/svg%3E")}#thm{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5'/%3E%3C/svg%3E")}
+/* selected pole: centred card */
+#pop{left:0;right:0;margin:0 auto;width:min(calc(100% - 16px),560px);bottom:calc(var(--nav) + var(--sb) + 8px);max-height:55%;border:1px solid var(--line);border-radius:var(--r-lg)}
 </style>
 </head>
 <body class="mapwide">
 <header><button id="menu" type="button" aria-label="Menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1 id="title">COTELCO System: TLM</h1><button id="projNow" type="button" aria-label="Open project. Change it in the menu">Project 1</button><span id="net" role="status" aria-label="Offline" title="Offline"></span></header>
 <aside id="drawer" aria-label="Menu" aria-hidden="true">
-  <div class="dh"><b>Menu</b><button type="button" id="drX" aria-label="Close menu">&#10005;</button></div>
+  <div class="dh"><b>COTELCO TLM</b><button type="button" id="drX" aria-label="Close menu">&#10005;</button></div>
   <div class="grp"><b>View</b><div id="drTabs" role="tablist">
     <button class="btn" type="button" role="tab" aria-selected="true" data-t="map">Map</button>
     <button class="btn" type="button" role="tab" aria-selected="false" data-t="list" id="tabList">Saved (0)</button>
@@ -469,26 +485,22 @@ body.mapwide #net{outline:6px solid var(--card)}
     <button class="btn" id="imp" type="button">Import backup</button>
     <input type="file" id="file" accept=".json,application/json" hidden>
     <input type="file" id="hFile" accept=".json,application/json" hidden>
-    <p class="note">No account needed. <b>Send to PC</b> hands one file to the phone&rsquo;s share sheet &mdash; WhatsApp to yourself, your Drive app, email, a cable. On the PC press <b>Merge phone file</b> and pick it: poles added on either side both arrive, the newer copy of a pole changed on both wins, deletes carry over. Choose <b>This project only</b> to send or merge just the open project, or <b>All projects</b> for everything on the device. Photos off makes the file a few hundred kilobytes instead of megabytes.</p>
   </div>
   <div class="grp"><b>Reports</b>
     <button class="btn" id="xCsv" type="button">Export CSV</button>
     <button class="btn" id="xGeo" type="button">Export GeoJSON</button>
     <button class="btn" id="xKml" type="button">Export KML (Google Earth)</button>
     <button class="btn" id="xPrint" type="button">Print / save PDF report</button>
-    <p class="note">The report holds the map of the line, the transformer load table, the pole table and the photos. <b>Print</b> goes through the browser, so choose &ldquo;Save as PDF&rdquo; there and untick <i>Headers and footers</i> to drop the date the browser stamps above the title. The map sits on <b>Google satellite</b>; where a tile cannot be reached &mdash; no signal, or imagery that shallow out here &mdash; a previously downloaded <i>Satellite (Esri)</i> tile fills the same cell, so the report keeps a background in the field. The camera button on the map saves the visible map as a PNG after you allow this browser tab to be captured.</p>
   </div>
   <div class="grp"><b>Map</b>
     <button class="btn" id="dlBtn" type="button">Offline map tiles</button>
     <label for="labSel">Pole labels</label>
     <select id="labSel"><option value="short">Short &mdash; #1234 / C / A1 / J5-J8</option><option value="full">Full &mdash; Pole # 1234, Concrete</option><option value="custom">Custom format</option><option value="off">Off</option></select>
     <div id="labC" hidden><label for="labFmt">Label format</label><input type="text" id="labFmt" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-    <p class="note">Pole no. / material / primary / secondary, where material is C=Concrete, S=Steel, W=Wood; whatever is not filled in is left out. In a custom format: <b>{no}</b> pole no., <b>{m}</b> that letter, <b>{mat}</b> material, <b>{tx}</b> T if it carries a transformer, <b>{kva}</b> rating, <b>{pri}</b> and <b>{sec}</b> line structure, <b>{v}</b> volts. Labels that would sit on top of another are dropped instead, most important pin first. <b>Capture map image</b> (camera button) asks the browser to share this tab, hides the controls and saves the visible map as PNG. If your browser blocks capture, use <b>Print &rarr; Save as PDF</b> or the phone&rsquo;s screenshot instead.</p>
   </div>
   <div class="grp"><b>App</b>
     <button class="btn" id="vM" type="button" aria-pressed="false">View mode</button>
     <button class="btn" id="thm" type="button">Light theme</button>
-    <p class="note">Records and photos live on this device and work with no internet. Nothing leaves unless you export or hand off.</p>
   </div>
 </aside>
 <div id="drScrim"></div>
