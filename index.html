@@ -169,10 +169,14 @@ body.dr #drScrim{opacity:1;visibility:visible;transition:opacity .26s var(--ease
 #drawer label.sw{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mute);margin:2px 2px 10px}
 #drawer label.sw input{width:auto;flex:none}
 @media (min-width:900px){
+  body{--sbw:304px}
+  body.sbhide{--sbw:0px}
   #menu,#drScrim{display:none}
+  body.sbhide #menu{display:inline-flex;align-items:center;justify-content:center}
   #drawer{visibility:visible;transform:none;box-shadow:1.5px 0 0 var(--line)}
-  body{padding-left:280px}
-  #sheet,#dlSheet{left:280px}
+  body.sbhide #drawer{visibility:hidden;transform:translateX(-101%);box-shadow:none}
+  body{padding-left:var(--sbw)}
+  #sheet,#dlSheet{left:var(--sbw)}
   body.view #pNew,body.view #pRen,body.view #pDel{display:block}
 }
 
@@ -425,7 +429,8 @@ body.mapwide #net{outline:6px solid var(--card)}
  main{max-width:1100px;padding-bottom:28px}
  .mb{bottom:20px}
  #mnote{left:auto;right:76px;bottom:12px}#offBadge{bottom:44px}
- body.mapwide header{right:auto;width:min(440px,calc(100% - 24px))}
+ body.mapwide header{left:var(--sbw,0px);right:auto;width:min(440px,calc(100% - var(--sbw,0px) - 24px))}
+ body.mapwide #map{left:var(--sbw,0px)}
  #pop{bottom:20px}
  #sheet,#dlSheet{top:16px;bottom:16px;left:0;right:0;margin:0 auto;width:min(560px,calc(100% - 32px));border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
  #toast{bottom:20px}
@@ -1700,8 +1705,23 @@ function drSet(on){on=!!on;if(on===dr)return;dr=on;
   $('drawer').setAttribute('aria-hidden',(on||drW.matches)?'false':'true');
   if(on){drFrom=document.activeElement;$('drawer').getBoundingClientRect();$('drX').focus()}
   else if(!drW.matches)$('menu').focus()}
-$('menu').onclick=function(){drSet(!dr)};
-$('drX').onclick=function(){drSet(0)};
+// desktop: the sidebar is always docked, so the same buttons hide / show it (remembered between visits)
+var sbh=0;
+function sbSet(h,quiet){h=!!h;if(h===sbh&&!quiet)return;sbh=h;
+  var c=$('cv'),w0=c.clientWidth;
+  document.body.classList.toggle('sbhide',h);
+  var w1=c.clientWidth;
+  if(drW.matches)$('drawer').setAttribute('aria-hidden',String(h));
+  $('menu').setAttribute('aria-expanded',String(!h));
+  try{localStorage.setItem(KEY+'.sbhide',h?'1':'0')}catch(e){}
+  // keep the map's content where it is on screen while the map area grows / shrinks
+  if(!quiet&&w0&&w1&&w0!==w1&&!$('mapSec').hidden){M.cx+=(w0-w1)/2;M.anchor=null;draw()}
+  if(!quiet&&drW.matches){if(h)$('menu').focus();else $('drX').focus()}}
+function sbLabels(){var d=drW.matches;$('drX').title=d?'Hide sidebar':'Close menu';$('drX').setAttribute('aria-label',d?'Hide sidebar':'Close menu');$('menu').title=d?'Show sidebar':'Menu'}
+sbLabels();if(drW.addEventListener)drW.addEventListener('change',sbLabels);
+$('menu').onclick=function(){if(drW.matches)sbSet(!sbh);else drSet(!dr)};
+$('drX').onclick=function(){if(drW.matches)sbSet(1);else drSet(0)};
+try{if(localStorage.getItem(KEY+'.sbhide')==='1')sbSet(1,1)}catch(e){}
 $('drScrim').onclick=function(){drSet(0)};
 $('drawer').addEventListener('click',function(e){if(e.target.closest('button')&&!e.target.closest('label')&&e.target.closest('[data-keep]')===null)drSet(0)});
 $('drawer').addEventListener('keydown',function(e){
